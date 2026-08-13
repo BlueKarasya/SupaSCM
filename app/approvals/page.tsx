@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function ApprovalsPage(){return <main className="subpage"><div className="subpage-head"><div><p className="section-kicker">WORKFLOW · APPROVAL</p><h1>예외·승인</h1><p>Flex, MOQ, Lead Time 예외를 검토하고 발주계획을 승인합니다.</p></div></div><div className="approval-empty"><div className="approval-mark">✓</div><h2>승인 대기 건이 없습니다</h2><p>발주계획을 계산하면 검토가 필요한 예외와 승인 요청이 이곳에 표시됩니다.</p><Link href="/planning">발주계획 확인하기 →</Link></div></main>}

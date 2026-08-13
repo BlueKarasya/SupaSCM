@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.next-stale-*/
+outputs/*/dummy_workbook_previews/
+outputs/**/*.inspect.ndjson
+data/*.sqlite
+data/*.sqlite-*
+.env.local
+coverage/
