@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { openDatabase, persistDatabase } from "../../../../src/db/client";
-import { createDemandItem, getOrCreatePlanningCycle } from "../../../../src/db/planning-repository";
+import { saveDemandItem } from "../../../../src/db/planning-service";
 
 export const runtime = "nodejs";
 
@@ -14,13 +13,6 @@ export async function POST(request: Request) {
   if (!/^\d{4}-\d{2}$/.test(planMonth) || !["OL", "SFDC", "BULK_DEAL"].includes(String(sourceType)) || !itemCode || !Number.isFinite(quantity) || quantity <= 0 || !/^\d{4}-\d{2}$/.test(needMonth)) {
     return NextResponse.json({ error: "계획월도, 출처, 품목코드, 수량, 필요월도를 올바르게 입력해 주세요." }, { status: 400 });
   }
-  const db = await openDatabase();
-  try {
-    const cycle = getOrCreatePlanningCycle(db, planMonth);
-    createDemandItem(db, { cycleId: cycle.id, sourceType: sourceType as "OL" | "SFDC" | "BULK_DEAL", itemCode, quantity, needMonth, customer: typeof body.customer === "string" ? body.customer : undefined, project: typeof body.project === "string" ? body.project : undefined, confidence: Number.isFinite(Number(body.confidence)) ? Number(body.confidence) : 1 });
-    await persistDatabase(db);
-    return NextResponse.json({ ok: true, cycle });
-  } finally {
-    db.close();
-  }
+  try { await saveDemandItem({ cycleId: "", sourceType: sourceType as "OL" | "SFDC" | "BULK_DEAL", itemCode, quantity, needMonth, customer: typeof body.customer === "string" ? body.customer : undefined, project: typeof body.project === "string" ? body.project : undefined, confidence: Number.isFinite(Number(body.confidence)) ? Number(body.confidence) : 1 }, planMonth); return NextResponse.json({ ok: true }); }
+  catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "수요 저장에 실패했습니다." }, { status: 500 }); }
 }

@@ -6,4 +6,5 @@ outputs/**/*.inspect.ndjson
 data/*.sqlite
 data/*.sqlite-*
 .env.local
+.env.*.local
 coverage/

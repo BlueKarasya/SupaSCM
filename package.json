@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "sql.js": "^1.13.0",
+    "@supabase/supabase-js": "^2.54.0",
     "next": "^15.4.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
